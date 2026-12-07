@@ -7,8 +7,6 @@ Breaking changes:
 
 - `GetLMSUserAutoLoginURLByUsername::__construct()` takes two more arguments: `$impersonator` and `$loginRole`. Pass
   `null` for both to keep the 4.x behaviour.
-- `Activity::getCustomTypeName()` and `withCustomTypeName()` are removed (CourseManagement). ThinkingCap no longer
-  sends the field.
 - `LearningType::getLog()` and `withLog()` are removed (both web services). ThinkingCap no longer sends the field.
 
 Everything else only adds fields.
