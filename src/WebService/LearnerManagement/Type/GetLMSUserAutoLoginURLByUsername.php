@@ -16,16 +16,22 @@ class GetLMSUserAutoLoginURLByUsername implements RequestInterface
 
     private ?string $returnUrl = null;
 
+    private ?string $impersonator = null;
+
+    private ?string $loginRole = null;
+
     /**
      * Constructor
      *
      */
-    public function __construct(?string $apiKey, ?string $userName, ?string $domainID, ?string $returnUrl)
+    public function __construct(?string $apiKey, ?string $userName, ?string $domainID, ?string $returnUrl, ?string $impersonator, ?string $loginRole)
     {
         $this->apiKey = $apiKey;
         $this->userName = $userName;
         $this->domainID = $domainID;
         $this->returnUrl = $returnUrl;
+        $this->impersonator = $impersonator;
+        $this->loginRole = $loginRole;
     }
 
     public function getApiKey(): ?string
@@ -76,6 +82,32 @@ class GetLMSUserAutoLoginURLByUsername implements RequestInterface
     {
         $new = clone $this;
         $new->returnUrl = $returnUrl;
+
+        return $new;
+    }
+
+    public function getImpersonator(): ?string
+    {
+        return $this->impersonator;
+    }
+
+    public function withImpersonator(?string $impersonator): static
+    {
+        $new = clone $this;
+        $new->impersonator = $impersonator;
+
+        return $new;
+    }
+
+    public function getLoginRole(): ?string
+    {
+        return $this->loginRole;
+    }
+
+    public function withLoginRole(?string $loginRole): static
+    {
+        $new = clone $this;
+        $new->loginRole = $loginRole;
 
         return $new;
     }

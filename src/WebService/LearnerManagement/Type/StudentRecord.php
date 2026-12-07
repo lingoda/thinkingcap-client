@@ -30,11 +30,11 @@ class StudentRecord
 
     private ?string $StudentDisplayID = null;
 
+    private ?string $StudentName = null;
+
     private ?string $StudentFirstName = null;
 
     private ?string $StudentLastName = null;
-
-    private ?string $StudentName = null;
 
     private ?string $StudentEmail = null;
 
@@ -383,6 +383,19 @@ class StudentRecord
         return $new;
     }
 
+    public function getStudentName(): ?string
+    {
+        return $this->StudentName;
+    }
+
+    public function withStudentName(?string $StudentName): static
+    {
+        $new = clone $this;
+        $new->StudentName = $StudentName;
+
+        return $new;
+    }
+
     public function getStudentFirstName(): ?string
     {
         return $this->StudentFirstName;
@@ -405,19 +418,6 @@ class StudentRecord
     {
         $new = clone $this;
         $new->StudentLastName = $StudentLastName;
-
-        return $new;
-    }
-
-    public function getStudentName(): ?string
-    {
-        return $this->StudentName;
-    }
-
-    public function withStudentName(?string $StudentName): static
-    {
-        $new = clone $this;
-        $new->StudentName = $StudentName;
 
         return $new;
     }

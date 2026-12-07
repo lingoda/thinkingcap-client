@@ -183,6 +183,11 @@
           <s:element minOccurs="1" maxOccurs="1" name="SupervisorExtensionDaysLimit" type="s:int" />
           <s:element minOccurs="0" maxOccurs="1" name="SupervisorExtensionDaysLimitStartFrom" type="s:string" />
           <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="StartDateSource" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="StartDateRelCourseID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StartDateRelCohortID" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="StartDateOffsetDays" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="StartDateSnapToMonth" type="s:boolean" />
           <s:element minOccurs="0" maxOccurs="1" name="DueDate" type="s:string" />
           <s:element minOccurs="1" maxOccurs="1" name="AllowEnrollmentCodeAfterEnrollmentDate" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="EnrollmentCodeAfterEnrollmentDate_NoOfDays" type="s:int" />
@@ -260,11 +265,16 @@
           <s:element minOccurs="1" maxOccurs="1" name="WithdrawIncompleteLPActivitiesOnLPEnroll" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="FastStartLPActivities" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="EnforceLPFreshness" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ImposeStartDateOnItems" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="AllowLearnersToShare" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="AllowFacebook" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="AllowLinkedin" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="AllowX" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="AllowEmail" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AllowPinterest" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AllowBluesky" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AllowWhatsApp" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="AllowTelegram" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="StudentIsEnrolled" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="StudentHasPendingRequest" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="StudentHasPass" type="s:boolean" />
@@ -435,9 +445,14 @@
           <s:element minOccurs="1" maxOccurs="1" name="ShowCustomScoreFeedback" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="HideInteractionsFromUser" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="HideInteractionsFromSupervisor" type="s:boolean" />
-          <s:element minOccurs="1" maxOccurs="1" name="Log" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ApiLoggingAfterPackageUpload" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ApiLoggingEnabledManually" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="BlockKnownCheatTools" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="BlockKnownCheatToolsForAdmins" type="s:boolean" />
           <s:element minOccurs="0" maxOccurs="1" name="CustomScoreFeedbackXml" type="s:string" />
           <s:element minOccurs="0" maxOccurs="1" name="CustomActivityTypeID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomTypeName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CustomTypeBaseType" type="s:string" />
           <s:element minOccurs="1" maxOccurs="1" name="ShowHiddenSettings" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="PortfolioEvidenceNumber" type="s:int" />
           <s:element minOccurs="1" maxOccurs="1" name="PortfolioEvidenceMinumumNumber" type="s:int" />
@@ -590,7 +605,6 @@
               <s:element minOccurs="0" maxOccurs="1" name="AttestationType" type="s:string" />
               <s:element minOccurs="0" maxOccurs="1" name="AttestationRequiredType" type="s:string" />
               <s:element minOccurs="0" maxOccurs="1" name="SurveyContentType" type="s:string" />
-              <s:element minOccurs="0" maxOccurs="1" name="CustomTypeName" type="s:string" />
               <s:element minOccurs="1" maxOccurs="1" name="IsCompletedTrainingDate" type="s:boolean" />
               <s:element minOccurs="1" maxOccurs="1" name="TrainingCompletionDate" type="s:dateTime" />
               <s:element minOccurs="0" maxOccurs="1" name="ComprehensionDocumentID" type="s:string" />
@@ -703,6 +717,16 @@
           <s:element minOccurs="1" maxOccurs="1" name="ProctoringScreenshotAtStart" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="ProctoringBlockOnConsentDecline" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="SendProctoringImageFlaggedNotification" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="SendProctoringAccessDeniedNotification" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="ProctoringStopOnInvalidScreenshot" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProctoringStopOnInvalidScreenshotMessage" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ProctoringStopOnNoFace" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProctoringStopOnNoFaceMessage" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ProctoringStopOnFaceMismatch" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProctoringStopOnFaceMismatchMessage" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ProctoringBlockReentryOnFlagged" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProctoringBlockReentryMessage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ProctoringVerificationMode" type="s:string" />
         </s:sequence>
       </s:complexType>
       <s:complexType name="ArrayOfAssignment">
@@ -900,6 +924,8 @@
           <s:element minOccurs="0" maxOccurs="1" name="StudentID" type="s:string" />
           <s:element minOccurs="0" maxOccurs="1" name="StudentDisplayID" type="s:string" />
           <s:element minOccurs="0" maxOccurs="1" name="StudentName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StudentFirstName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="StudentLastName" type="s:string" />
           <s:element minOccurs="0" maxOccurs="1" name="StudentEmail" type="s:string" />
           <s:element minOccurs="0" maxOccurs="1" name="StudentCmiName" type="s:string" />
           <s:element minOccurs="0" maxOccurs="1" name="StudentLanguage" type="s:string" />
@@ -1851,6 +1877,7 @@
           <s:element minOccurs="1" maxOccurs="1" name="MFACreatedDate" type="s:dateTime" />
           <s:element minOccurs="1" maxOccurs="1" name="MFACheckDate" type="s:dateTime" />
           <s:element minOccurs="1" maxOccurs="1" name="CompletedUserSetup" type="s:boolean" />
+          <s:element minOccurs="1" maxOccurs="1" name="DeferralsHad" type="s:int" />
           <s:element minOccurs="0" maxOccurs="1" name="LastName" type="s:string" />
           <s:element minOccurs="0" maxOccurs="1" name="ScreenName" type="s:string" />
           <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
@@ -1864,6 +1891,7 @@
           <s:element minOccurs="0" maxOccurs="1" name="SyncDomain" type="s:string" />
           <s:element minOccurs="1" maxOccurs="1" name="PasswordChangeDate" type="s:dateTime" />
           <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PasswordSalt" type="s:string" />
           <s:element minOccurs="1" maxOccurs="1" name="MustChangePassword" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="InactivatedAfterNoLogin" type="s:boolean" />
           <s:element minOccurs="0" maxOccurs="1" name="Language" type="s:string" />
@@ -2132,6 +2160,7 @@
           <s:element minOccurs="0" maxOccurs="1" name="LearningActivitiesSortSettings" type="s:string" />
           <s:element minOccurs="1" maxOccurs="1" name="DenyChildLearningObjects" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="GenerateLearningActivitiesCode" type="s:boolean" />
+          <s:element minOccurs="0" maxOccurs="1" name="ActivityCodePrefixes" type="s:string" />
           <s:element minOccurs="1" maxOccurs="1" name="AllowOverrideLearningActivitiesCode" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="WithdrawInactiveLearners" type="s:boolean" />
           <s:element minOccurs="1" maxOccurs="1" name="IsParent" type="s:boolean" />

@@ -263,6 +263,8 @@ class Program
 
     private bool $GenerateLearningActivitiesCode;
 
+    private ?string $ActivityCodePrefixes = null;
+
     private bool $AllowOverrideLearningActivitiesCode;
 
     private bool $WithdrawInactiveLearners;
@@ -2024,6 +2026,19 @@ class Program
     {
         $new = clone $this;
         $new->GenerateLearningActivitiesCode = $GenerateLearningActivitiesCode;
+
+        return $new;
+    }
+
+    public function getActivityCodePrefixes(): ?string
+    {
+        return $this->ActivityCodePrefixes;
+    }
+
+    public function withActivityCodePrefixes(?string $ActivityCodePrefixes): static
+    {
+        $new = clone $this;
+        $new->ActivityCodePrefixes = $ActivityCodePrefixes;
 
         return $new;
     }

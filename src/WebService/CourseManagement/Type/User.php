@@ -40,6 +40,8 @@ class User
 
     private bool $CompletedUserSetup;
 
+    private int $DeferralsHad;
+
     private ?string $LastName = null;
 
     private ?string $ScreenName = null;
@@ -65,6 +67,8 @@ class User
     private DateTimeInterface $PasswordChangeDate;
 
     private ?string $Password = null;
+
+    private ?string $PasswordSalt = null;
 
     private bool $MustChangePassword;
 
@@ -344,6 +348,19 @@ class User
         return $new;
     }
 
+    public function getDeferralsHad(): int
+    {
+        return $this->DeferralsHad;
+    }
+
+    public function withDeferralsHad(int $DeferralsHad): static
+    {
+        $new = clone $this;
+        $new->DeferralsHad = $DeferralsHad;
+
+        return $new;
+    }
+
     public function getLastName(): ?string
     {
         return $this->LastName;
@@ -509,6 +526,19 @@ class User
     {
         $new = clone $this;
         $new->Password = $Password;
+
+        return $new;
+    }
+
+    public function getPasswordSalt(): ?string
+    {
+        return $this->PasswordSalt;
+    }
+
+    public function withPasswordSalt(?string $PasswordSalt): static
+    {
+        $new = clone $this;
+        $new->PasswordSalt = $PasswordSalt;
 
         return $new;
     }
