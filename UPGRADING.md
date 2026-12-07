@@ -1,3 +1,18 @@
+# Upgrading to 5.0
+
+The types are regenerated from the current ThinkingCap WSDLs. ThinkingCap added fields, so 4.x fails to decode a
+`Course` (for example in `FindCourse`): `CourseProctoringSettings` misses 10 fields.
+
+Breaking changes:
+
+- `GetLMSUserAutoLoginURLByUsername::__construct()` takes two more arguments: `$impersonator` and `$loginRole`. Pass
+  `null` for both to keep the 4.x behaviour.
+- `Activity::getCustomTypeName()` and `withCustomTypeName()` are removed (CourseManagement). ThinkingCap no longer
+  sends the field.
+- `LearningType::getLog()` and `withLog()` are removed (both web services). ThinkingCap no longer sends the field.
+
+Everything else only adds fields.
+
 # Upgrading to 4.4
 
 ## New: `ensure<Field>()` getters

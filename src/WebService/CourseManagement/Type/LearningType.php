@@ -123,6 +123,16 @@ class LearningType
 
     private DateTimeInterface $StartDate;
 
+    private int $StartDateSource;
+
+    private ?string $StartDateRelCourseID = null;
+
+    private ?string $StartDateRelCohortID = null;
+
+    private int $StartDateOffsetDays;
+
+    private bool $StartDateSnapToMonth;
+
     private ?string $DueDate = null;
 
     private bool $AllowEnrollmentCodeAfterEnrollmentDate;
@@ -277,6 +287,8 @@ class LearningType
 
     private bool $EnforceLPFreshness;
 
+    private bool $ImposeStartDateOnItems;
+
     private bool $AllowLearnersToShare;
 
     private bool $AllowFacebook;
@@ -286,6 +298,14 @@ class LearningType
     private bool $AllowX;
 
     private bool $AllowEmail;
+
+    private bool $AllowPinterest;
+
+    private bool $AllowBluesky;
+
+    private bool $AllowWhatsApp;
+
+    private bool $AllowTelegram;
 
     private bool $StudentIsEnrolled;
 
@@ -627,11 +647,21 @@ class LearningType
 
     private bool $HideInteractionsFromSupervisor;
 
-    private bool $Log;
+    private bool $ApiLoggingAfterPackageUpload;
+
+    private bool $ApiLoggingEnabledManually;
+
+    private bool $BlockKnownCheatTools;
+
+    private bool $BlockKnownCheatToolsForAdmins;
 
     private ?string $CustomScoreFeedbackXml = null;
 
     private ?string $CustomActivityTypeID = null;
+
+    private ?string $CustomTypeName = null;
+
+    private ?string $CustomTypeBaseType = null;
 
     private bool $ShowHiddenSettings;
 
@@ -1381,6 +1411,71 @@ class LearningType
     {
         $new = clone $this;
         $new->StartDate = $StartDate;
+
+        return $new;
+    }
+
+    public function getStartDateSource(): int
+    {
+        return $this->StartDateSource;
+    }
+
+    public function withStartDateSource(int $StartDateSource): static
+    {
+        $new = clone $this;
+        $new->StartDateSource = $StartDateSource;
+
+        return $new;
+    }
+
+    public function getStartDateRelCourseID(): ?string
+    {
+        return $this->StartDateRelCourseID;
+    }
+
+    public function withStartDateRelCourseID(?string $StartDateRelCourseID): static
+    {
+        $new = clone $this;
+        $new->StartDateRelCourseID = $StartDateRelCourseID;
+
+        return $new;
+    }
+
+    public function getStartDateRelCohortID(): ?string
+    {
+        return $this->StartDateRelCohortID;
+    }
+
+    public function withStartDateRelCohortID(?string $StartDateRelCohortID): static
+    {
+        $new = clone $this;
+        $new->StartDateRelCohortID = $StartDateRelCohortID;
+
+        return $new;
+    }
+
+    public function getStartDateOffsetDays(): int
+    {
+        return $this->StartDateOffsetDays;
+    }
+
+    public function withStartDateOffsetDays(int $StartDateOffsetDays): static
+    {
+        $new = clone $this;
+        $new->StartDateOffsetDays = $StartDateOffsetDays;
+
+        return $new;
+    }
+
+    public function getStartDateSnapToMonth(): bool
+    {
+        return $this->StartDateSnapToMonth;
+    }
+
+    public function withStartDateSnapToMonth(bool $StartDateSnapToMonth): static
+    {
+        $new = clone $this;
+        $new->StartDateSnapToMonth = $StartDateSnapToMonth;
 
         return $new;
     }
@@ -2386,6 +2481,19 @@ class LearningType
         return $new;
     }
 
+    public function getImposeStartDateOnItems(): bool
+    {
+        return $this->ImposeStartDateOnItems;
+    }
+
+    public function withImposeStartDateOnItems(bool $ImposeStartDateOnItems): static
+    {
+        $new = clone $this;
+        $new->ImposeStartDateOnItems = $ImposeStartDateOnItems;
+
+        return $new;
+    }
+
     public function getAllowLearnersToShare(): bool
     {
         return $this->AllowLearnersToShare;
@@ -2447,6 +2555,58 @@ class LearningType
     {
         $new = clone $this;
         $new->AllowEmail = $AllowEmail;
+
+        return $new;
+    }
+
+    public function getAllowPinterest(): bool
+    {
+        return $this->AllowPinterest;
+    }
+
+    public function withAllowPinterest(bool $AllowPinterest): static
+    {
+        $new = clone $this;
+        $new->AllowPinterest = $AllowPinterest;
+
+        return $new;
+    }
+
+    public function getAllowBluesky(): bool
+    {
+        return $this->AllowBluesky;
+    }
+
+    public function withAllowBluesky(bool $AllowBluesky): static
+    {
+        $new = clone $this;
+        $new->AllowBluesky = $AllowBluesky;
+
+        return $new;
+    }
+
+    public function getAllowWhatsApp(): bool
+    {
+        return $this->AllowWhatsApp;
+    }
+
+    public function withAllowWhatsApp(bool $AllowWhatsApp): static
+    {
+        $new = clone $this;
+        $new->AllowWhatsApp = $AllowWhatsApp;
+
+        return $new;
+    }
+
+    public function getAllowTelegram(): bool
+    {
+        return $this->AllowTelegram;
+    }
+
+    public function withAllowTelegram(bool $AllowTelegram): static
+    {
+        $new = clone $this;
+        $new->AllowTelegram = $AllowTelegram;
 
         return $new;
     }
@@ -4661,15 +4821,54 @@ class LearningType
         return $new;
     }
 
-    public function getLog(): bool
+    public function getApiLoggingAfterPackageUpload(): bool
     {
-        return $this->Log;
+        return $this->ApiLoggingAfterPackageUpload;
     }
 
-    public function withLog(bool $Log): static
+    public function withApiLoggingAfterPackageUpload(bool $ApiLoggingAfterPackageUpload): static
     {
         $new = clone $this;
-        $new->Log = $Log;
+        $new->ApiLoggingAfterPackageUpload = $ApiLoggingAfterPackageUpload;
+
+        return $new;
+    }
+
+    public function getApiLoggingEnabledManually(): bool
+    {
+        return $this->ApiLoggingEnabledManually;
+    }
+
+    public function withApiLoggingEnabledManually(bool $ApiLoggingEnabledManually): static
+    {
+        $new = clone $this;
+        $new->ApiLoggingEnabledManually = $ApiLoggingEnabledManually;
+
+        return $new;
+    }
+
+    public function getBlockKnownCheatTools(): bool
+    {
+        return $this->BlockKnownCheatTools;
+    }
+
+    public function withBlockKnownCheatTools(bool $BlockKnownCheatTools): static
+    {
+        $new = clone $this;
+        $new->BlockKnownCheatTools = $BlockKnownCheatTools;
+
+        return $new;
+    }
+
+    public function getBlockKnownCheatToolsForAdmins(): bool
+    {
+        return $this->BlockKnownCheatToolsForAdmins;
+    }
+
+    public function withBlockKnownCheatToolsForAdmins(bool $BlockKnownCheatToolsForAdmins): static
+    {
+        $new = clone $this;
+        $new->BlockKnownCheatToolsForAdmins = $BlockKnownCheatToolsForAdmins;
 
         return $new;
     }
@@ -4696,6 +4895,32 @@ class LearningType
     {
         $new = clone $this;
         $new->CustomActivityTypeID = $CustomActivityTypeID;
+
+        return $new;
+    }
+
+    public function getCustomTypeName(): ?string
+    {
+        return $this->CustomTypeName;
+    }
+
+    public function withCustomTypeName(?string $CustomTypeName): static
+    {
+        $new = clone $this;
+        $new->CustomTypeName = $CustomTypeName;
+
+        return $new;
+    }
+
+    public function getCustomTypeBaseType(): ?string
+    {
+        return $this->CustomTypeBaseType;
+    }
+
+    public function withCustomTypeBaseType(?string $CustomTypeBaseType): static
+    {
+        $new = clone $this;
+        $new->CustomTypeBaseType = $CustomTypeBaseType;
 
         return $new;
     }

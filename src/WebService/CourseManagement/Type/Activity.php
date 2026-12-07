@@ -83,8 +83,6 @@ class Activity extends LearningType
 
     private ?string $SurveyContentType = null;
 
-    private ?string $CustomTypeName = null;
-
     private bool $IsCompletedTrainingDate;
 
     private DateTimeInterface $TrainingCompletionDate;
@@ -655,19 +653,6 @@ class Activity extends LearningType
     {
         $new = clone $this;
         $new->SurveyContentType = $SurveyContentType;
-
-        return $new;
-    }
-
-    public function getCustomTypeName(): ?string
-    {
-        return $this->CustomTypeName;
-    }
-
-    public function withCustomTypeName(?string $CustomTypeName): static
-    {
-        $new = clone $this;
-        $new->CustomTypeName = $CustomTypeName;
 
         return $new;
     }
