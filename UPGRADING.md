@@ -1,3 +1,14 @@
+# Upgrading to 5.1
+
+`CourseClientFactory::create()` takes an optional PSR-18 HTTP client as a third argument. The SOAP calls go through it,
+for example to give `FindCourse` a longer timeout:
+
+```php
+$client = CourseClientFactory::create($wsdlUrl, $eventDispatcher, new Psr18Client($httpClient->withOptions(['timeout' => 150])));
+```
+
+Without it, nothing changes.
+
 # Upgrading to 5.0
 
 The types are regenerated from the current ThinkingCap WSDLs. ThinkingCap added fields, so 4.x fails to decode a
