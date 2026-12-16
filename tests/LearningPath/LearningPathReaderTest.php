@@ -135,9 +135,10 @@ final class LearningPathReaderTest extends TestCase
      */
     public static function unreadableDetails(): iterable
     {
-        yield 'empty' => ['', 'not valid XML'];
-        yield 'another root' => ['<LearningPath/>', 'the root is not <StudentRecord>'];
-        yield 'no activities' => ['<StudentRecord/>', 'no <Activities>'];
+        yield 'empty' => ['', 'empty'];
+        yield 'not XML' => ['<StudentRecord>', 'not valid XML'];
+        yield 'another root' => ['<LearningPath><Activities/></LearningPath>', 'no <Activities> in a <StudentRecord>'];
+        yield 'no activities' => ['<StudentRecord/>', 'no <Activities> in a <StudentRecord>'];
         yield 'an unknown activity element' => ['<StudentRecord><Activities><Item/></Activities></StudentRecord>', 'unknown element <Item>'];
         yield 'a record without an activity id' => ['<StudentRecord><Activities><Activity><RecordID>x</RecordID></Activity></Activities></StudentRecord>', 'an <Activity> with a <RecordID> but without <CourseID>'];
     }
