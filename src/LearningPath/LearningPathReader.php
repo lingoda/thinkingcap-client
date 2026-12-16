@@ -65,6 +65,7 @@ final class LearningPathReader
         if (self::elements($xpath, '//Activities') === []) {
             throw UnreadableResponseException::create(self::DETAILS, 'no <Activities>');
         }
+        self::assertNone($xpath, self::DETAILS, '//Activities/*[local-name()!="Activity"]');
 
         $activities = [];
         foreach (self::elements($xpath, '//Activities/Activity') as $activity) {
@@ -92,6 +93,7 @@ final class LearningPathReader
     private static function transcriptActivities(string $xml): array
     {
         $xpath = self::load(self::TRANSCRIPT, $xml, 'organization');
+        self::assertNone($xpath, self::TRANSCRIPT, '//*[local-name()="interactions"]/*[local-name()!="interaction" and local-name()!="item"]');
 
         $activities = [];
         foreach (self::elements($xpath, '//*[local-name()="interaction"]') as $interaction) {
@@ -143,6 +145,17 @@ final class LearningPathReader
         }
 
         return new DOMXPath($document);
+    }
+
+    /**
+     * @throws UnreadableResponseException
+     */
+    private static function assertNone(DOMXPath $xpath, string $operation, string $expression): void
+    {
+        $unknown = self::elements($xpath, $expression)[0] ?? null;
+        if ($unknown !== null) {
+            throw UnreadableResponseException::create($operation, sprintf('unknown element <%s>', $unknown->localName));
+        }
     }
 
     /**

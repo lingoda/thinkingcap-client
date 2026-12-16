@@ -51,11 +51,21 @@ final class LearningPathReaderTest extends TestCase
         ], LearningPathReader::fromTranscript(self::transcript(self::record($tree))));
     }
 
+    public function testReadsANestedLearningPath(): void
+    {
+        $tree = sprintf('<organization><item><interactions><item><interactions><interaction identifier="%s"/></interactions></item></interactions></item></organization>', self::ACTIVITY);
+
+        self::assertEquals(
+            [new LearningPath(self::PATH, [new LearningPathActivity(self::ACTIVITY, null, null)])],
+            LearningPathReader::fromTranscript(self::transcript(self::record($tree))),
+        );
+    }
+
     public function testALearningPathWithoutATreeHasNoActivities(): void
     {
         $learningPaths = LearningPathReader::fromTranscript(self::transcript(
             (new StudentActivityMap())->withCourseID(self::PATH),
-            self::record('<organization/>'),
+            self::record('<organization><title>No activities</title></organization>'),
         ));
 
         self::assertEquals([new LearningPath(self::PATH, []), new LearningPath(self::PATH, [])], $learningPaths);
@@ -100,6 +110,7 @@ final class LearningPathReaderTest extends TestCase
     {
         yield 'not XML' => ['<organization>', 'not valid XML'];
         yield 'another root' => ['<course/>', 'the root is not <organization>'];
+        yield 'an unknown activity element' => ['<organization><interactions><activity/></interactions></organization>', 'unknown element <activity>'];
         yield 'no activity id' => ['<organization><interaction/></organization>', 'an <interaction> without identifier'];
     }
 
@@ -120,6 +131,7 @@ final class LearningPathReaderTest extends TestCase
         yield 'empty' => ['', 'not valid XML'];
         yield 'another root' => ['<LearningPath/>', 'the root is not <StudentRecord>'];
         yield 'no activities' => ['<StudentRecord/>', 'no <Activities>'];
+        yield 'an unknown activity element' => ['<StudentRecord><Activities><Item/></Activities></StudentRecord>', 'unknown element <Item>'];
         yield 'a record without an activity id' => ['<StudentRecord><Activities><Activity><RecordID>x</RecordID></Activity></Activities></StudentRecord>', 'an <Activity> with a <RecordID> but without <CourseID>'];
     }
 
