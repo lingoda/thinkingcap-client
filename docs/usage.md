@@ -63,3 +63,13 @@ $userId = $result->ensureResult()->ensureUserID(); // only after a successful ca
 `get*()` getters return what Thinkingcap sent and are nullable where the WSDL marks the field optional.
 `ensure*()` getters (generated for response wrappers, results and a few required fields) return the same value
 or throw `MissingFieldException`.
+
+6- `GetStudentTranscript` (type "Learning Path") and `GetStudentLPDetails` return the activities as XML in a text field.
+Read them with `Lingoda\ThinkingcapBundle\LearningPath\LearningPathReader`:
+
+```
+$learningPaths = LearningPathReader::fromTranscript($response); // LearningPath[]
+$activities = LearningPathReader::fromDetails($response);       // LearningPathActivity[]
+```
+
+Both throw `UnreadableResponseException` when the call failed or the XML is not as expected.

@@ -1,3 +1,24 @@
+# Upgrading to 5.2
+
+`LearningPathReader` reads the activities that `GetStudentTranscript` and `GetStudentLPDetails` return as XML inside a
+text field:
+
+```php
+foreach (LearningPathReader::fromTranscript($client->getStudentTranscript($request)) as $learningPath) {
+    foreach ($learningPath->activities as $activity) {
+        $activity->activityId; // lower case
+        $activity->recordId;   // null when Thinkingcap leaves it out
+        $activity->status;
+    }
+}
+
+$activities = LearningPathReader::fromDetails($client->getStudentLPDetails($request));
+```
+
+It throws `UnreadableResponseException` when the call failed or the XML does not have the known structure. An activity
+can occur more than once. Nothing else changes:
+`StudentActivityMapXml::getAny()` and `ServiceResultOfString::getResult()` still return the text.
+
 # Upgrading to 5.1
 
 `CourseClientFactory::create()` takes an optional PSR-18 HTTP client as a third argument. The SOAP calls go through it,

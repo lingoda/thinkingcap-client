@@ -5,9 +5,13 @@ declare(strict_types=1);
 namespace Lingoda\ThinkingcapBundle\Tests\Client;
 
 use Lingoda\ThinkingcapBundle\Client\RequestFactory;
+use Lingoda\ThinkingcapBundle\LearningPath\LearningPath;
+use Lingoda\ThinkingcapBundle\LearningPath\LearningPathActivity;
+use Lingoda\ThinkingcapBundle\LearningPath\LearningPathReader;
 use Lingoda\ThinkingcapBundle\Tests\Transport\FixtureTransport;
 use Lingoda\ThinkingcapBundle\WebService\LearnerManagement\LearnerManagementClassmap;
 use Lingoda\ThinkingcapBundle\WebService\LearnerManagement\LearnerManagementSoapClient;
+use Lingoda\ThinkingcapBundle\WebService\LearnerManagement\Type\GetStudentTranscript;
 use Lingoda\ThinkingcapBundle\WebService\LearnerManagement\Type\GetUserByEmail;
 use Phpro\SoapClient\Caller\EngineCaller;
 use Phpro\SoapClient\Caller\EventDispatchingCaller;
@@ -65,5 +69,16 @@ final class LearnerClientTest extends KernelTestCase
         self::assertFalse($result->getSuccess());
         self::assertNull($result->getResult());
         self::assertSame('Invalid API key.', $result->getMessage());
+    }
+
+    public function testTheLearningPathsOfATranscriptAreReadable(): void
+    {
+        $response = $this->client->getStudentTranscript(RequestFactory::create('test2', GetStudentTranscript::class, 'student-id', 'Learning Path'));
+
+        self::assertEquals([
+            new LearningPath('11111111-1111-1111-1111-111111111111', [
+                new LearningPathActivity('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', '22222222-2222-2222-2222-222222222222', 'completed'),
+            ]),
+        ], LearningPathReader::fromTranscript($response));
     }
 }

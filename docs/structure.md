@@ -13,6 +13,7 @@
     │   │   ├── LearnerClientFactory.php
     │   │   └── RequestFactory.php
     │   ├── DependencyInjection
+    │   ├── LearningPath
     │   ├── Resources
     │   └── WebService
     │       ├── CourseManagement
