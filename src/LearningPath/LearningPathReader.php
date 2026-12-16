@@ -62,13 +62,13 @@ final class LearningPathReader
         self::assertSuccess(self::DETAILS, $result->getSuccess(), $result->getMessage());
 
         $xpath = self::load(self::DETAILS, $result->ensureResult(), 'StudentRecord');
-        if (self::elements($xpath, '//Activities') === []) {
+        if (self::elements($xpath, '//*[local-name()="Activities"]') === []) {
             throw UnreadableResponseException::create(self::DETAILS, 'no <Activities>');
         }
-        self::assertNone($xpath, self::DETAILS, '//Activities/*[local-name()!="Activity"]');
+        self::assertNone($xpath, self::DETAILS, '//*[local-name()="Activities"]/*[local-name()!="Activity"]');
 
         $activities = [];
-        foreach (self::elements($xpath, '//Activities/Activity') as $activity) {
+        foreach (self::elements($xpath, '//*[local-name()="Activities"]/*') as $activity) {
             $activityId = self::child($xpath, $activity, 'CourseID');
             $recordId = self::child($xpath, $activity, 'RecordID');
             if ($activityId === null && $recordId === null) {

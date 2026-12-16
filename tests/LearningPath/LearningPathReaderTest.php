@@ -94,6 +94,13 @@ final class LearningPathReaderTest extends TestCase
         ], $activities);
     }
 
+    public function testReadsALearningPathWithANamespace(): void
+    {
+        $xml = sprintf('<StudentRecord xmlns="urn:x"><Activities><Activity><CourseID>%s</CourseID></Activity></Activities></StudentRecord>', self::ACTIVITY);
+
+        self::assertEquals([new LearningPathActivity(self::ACTIVITY, null, null)], LearningPathReader::fromDetails(self::details($xml)));
+    }
+
     #[DataProvider('unreadableTranscripts')]
     public function testAnUnknownTranscriptStructureThrows(string $tree, string $reason): void
     {
