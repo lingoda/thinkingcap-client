@@ -18,7 +18,9 @@ use Lingoda\ThinkingcapBundle\WebService\LearnerManagement\Type\StudentActivityM
 use Lingoda\ThinkingcapBundle\WebService\LearnerManagement\Type\StudentActivityMapXml;
 use Lingoda\ThinkingcapBundle\WebService\LearnerManagement\Type\StudentRecord;
 use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
+use VeeWee\Xml\Exception\RuntimeException;
 
 final class LearningPathReaderTest extends TestCase
 {
@@ -141,6 +143,20 @@ final class LearningPathReaderTest extends TestCase
         yield 'no activities' => ['<StudentRecord/>', 'no <Activities> in a <StudentRecord>'];
         yield 'an unknown activity element' => ['<StudentRecord><Activities><Item/></Activities></StudentRecord>', 'unknown element <Item>'];
         yield 'a record without an activity id' => ['<StudentRecord><Activities><Activity><RecordID>x</RecordID></Activity></Activities></StudentRecord>', 'an <Activity> with a <RecordID> but without <CourseID>'];
+    }
+
+    #[TestWith(['<?xml version="1.0" encoding="utf-16"?><organization/>'])]
+    #[TestWith(['<organization><title>A & B</title></organization>'])]
+    #[TestWith(['<organization xmlns="thinkingcap"/>'])]
+    public function testInvalidXmlNamesTheCause(string $tree): void
+    {
+        try {
+            LearningPathReader::fromTranscript(self::transcript(self::record($tree)));
+            self::fail('No exception.');
+        } catch (UnreadableResponseException $e) {
+            self::assertInstanceOf(RuntimeException::class, $e->getPrevious());
+            self::assertStringContainsString($e->getPrevious()->getMessage(), $e->getMessage());
+        }
     }
 
     public function testAFailedTranscriptCallThrows(): void

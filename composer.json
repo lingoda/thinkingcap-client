@@ -9,7 +9,7 @@
     },
     "license": "proprietary",
     "require": {
-        "php": "^8.3",
+        "php": "^8.4",
         "nyholm/psr7": "^1.7",
         "phpro/soap-client": "^4.0",
         "symfony/framework-bundle": "^6.4 || ^7.0 || ^8.0",

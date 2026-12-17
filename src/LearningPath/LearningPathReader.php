@@ -144,8 +144,8 @@ final class LearningPathReader
 
         try {
             return Document::fromXmlString($xml)->xpath();
-        } catch (RuntimeException) {
-            throw UnreadableResponseException::create($operation, 'not valid XML');
+        } catch (RuntimeException $e) {
+            throw UnreadableResponseException::create($operation, sprintf('not valid XML. %s', $e->getMessage()), $e);
         }
     }
 

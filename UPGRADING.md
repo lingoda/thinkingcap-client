@@ -1,5 +1,8 @@
 # Upgrading to 5.2
 
+Requires PHP 8.4. The SOAP packages no longer install on PHP 8.3 without versions that have security advisories. An app on
+PHP 8.3 stays on 5.1.
+
 `LearningPathReader` reads the activities that `GetStudentTranscript` and `GetStudentLPDetails` return as XML inside a
 text field:
 
